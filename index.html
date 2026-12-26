@@ -4715,25 +4715,7 @@ document.addEventListener('cn-fuentes',()=>{if(d.open&&poD)pover()})}
 const FDD=["2026-12-26","n-kievtregua"];
 {const L=N.filter(n=>n.im&&mn(n).slice(0,16)>=d24).sort((a,b)=>pje(b)-pje(a)).slice(0,12),n=(FDD[0]===ACT.slice(0,10)&&N.find(n=>n.id===FDD[1]&&n.im))||L.find(n=>!/^(Archivo|Imagen ilustrativa)/.test(n.im[1]))||L[0],f=$('fot');
 if(n){const l=(n.tb||n.t).replace(/<[^>]+>/g,'');f.innerHTML=`<details class="fdl"><summary><span class="fdt">Foto del día</span><h2>${l}</h2>${sic('M6 9l6 6 6-6')}</summary><div><p>${n.k}</p><button type="button" class="fdv">Leer la nota completa</button></div></details><button type="button" class="fdi" aria-label="Abrir la nota: ${l.replace(/"/g,'&quot;')}">${imh(n).replace(' loading="lazy"','')}</button>${imd(n)}`;f.hidden=false;f.querySelector('img').addEventListener('error',()=>f.remove());f.addEventListener('click',e=>{const b=e.target.closest('.fdv,.fdi');if(b)nabrir(n,b)})}}
-/*acz*//* Botón Actualizar de la copia web: compara esta página con la última publicada (edicion.json) y, si hay una más nueva, la abre. */
-{
-const VW='eca6a43525',dk=document.querySelector('#dkm'),b=document.createElement('button'),av=document.createElement('div');
-b.type='button';b.id='acd';b.setAttribute('aria-label','Actualizar: buscar la última edición');
-b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5"/></svg><span>Actualizar</span>';dk.prepend(b);dk.closest('.dock').classList.add('aco');
-av.id='acm';av.hidden=true;av.innerHTML='<p role="status"></p><button id="acx" type="button" aria-label="Cerrar el aviso">✕</button>';document.body.append(av);
-const p=av.querySelector('p');let ta,va=false;
-const ver=m=>{clearTimeout(ta);p.textContent=m;av.hidden=!m;ta=setTimeout(()=>{av.hidden=true},9e3)};
-av.querySelector('#acx').addEventListener('click',()=>ver(''));
-const de=a=>{const h=new Date(Date.now()-108e5).toISOString().slice(0,10);return a.slice(11,16)+(a.slice(0,10)===h?'':' del '+(+a.slice(8,10))+'/'+(+a.slice(5,7)))};
-const S='cn-edicion';try{const v=sessionStorage.getItem(S);if(v){sessionStorage.removeItem(S);ver(v===VW?'Listo: ya estás viendo la edición de las '+de(ACT)+'.':'La edición nueva todavía se está publicando. Probá de nuevo en unos minutos.')}}catch{}
-b.addEventListener('click',async()=>{if(va)return;va=true;b.classList.add('va');ver('Buscando la última edición.');
-try{const r=await fetch('edicion.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(15e3)});if(!r.ok)throw 0;const {act:a,v}=await r.json();
-if(!/^[\dT:-]{16}$/.test(a)||!/^\w{10}$/.test(v))throw 0;
-if(a>ACT||a===ACT&&v!==VW){try{sessionStorage.setItem(S,v)}catch{}location.replace(location.pathname+'?e='+v);return}
-ver('Ya estás viendo la última edición publicada, la de las '+de(ACT)+'.')
-}catch{ver('No pude buscar la última edición. Revisá la conexión y probá de nuevo.')}
-va=false;b.classList.remove('va')});
-}/*fin acz*/
+
 }
 </script>
 </body>
